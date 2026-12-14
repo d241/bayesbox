@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# bayesbox: never commit data or analysis output
+data/
+output/
+*.parquet
+*.csv
+*.xlsx
+*.feather
+*.dta
+report*.html

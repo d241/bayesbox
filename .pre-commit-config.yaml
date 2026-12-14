@@ -1,0 +1,8 @@
+repos:
+  - repo: local
+    hooks:
+      - id: no-data-files
+        name: Block data files (data never belongs in this repository)
+        language: fail
+        entry: "Data files must not be committed:"
+        files: '\.(csv|parquet|xlsx|xls|feather|dta|sas7bdat|pkl|pickle)$'

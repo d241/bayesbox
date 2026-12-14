@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bayesbox"
+version = "0.1.0"
+description = "A toolbox for the Bayesian workflow: model cards, simulation scenarios and comparable reports"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+  "causalpy==0.9.0",
+  "pymc>=5.20",
+  "arviz",
+  "numpy",
+  "pandas",
+  "pandera>=0.20",
+  "pyyaml",
+  "matplotlib",
+]
+
+[project.optional-dependencies]
+fast = ["nutpie"]
+dev = ["pytest", "pre-commit"]
+
+[project.scripts]
+bayesbox = "bayesbox.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"bayesbox.models" = ["*/card.md"]
+
+[tool.pytest.ini_options]
+markers = ["slow: fits a full CausalPy model (minutes)"]
+addopts = "-m 'not slow'"
