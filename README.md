@@ -14,16 +14,16 @@ Established methods come from [CausalPy](https://github.com/pymc-labs/CausalPy) 
 
 ## First use case: did the programme save money?
 
-Claims like *"the programme saves 1,000 euro per person and year"* are usually a difference-in-differences (DiD) estimate. Its key assumption is parallel trends. `examples/monitoring/compare_models.py` runs two models on four simulated scenarios:
+Claims like *"the programme saves 1,000 euro per person and year"* are usually a difference-in-differences (DiD) estimate. Its key assumption is parallel trends. `examples/monitoring/compare_models.py` runs three models on four simulated scenarios:
 
-| Scenario | best_did (naive DiD, BEST) | staggered_did (CausalPy) |
-| --- | --- | --- |
-| parallel trends, no effect | covers 0 | covers 0 |
-| parallel trends, real effect | covers the truth | covers the truth |
-| treated grow slower, no effect | finds savings, **no warning** | finds savings, **warns** (pre-trend check) |
-| peak before entry, no effect | finds savings, **no warning** | finds savings, **warns** |
+| Scenario | best_did (naive DiD, BEST) | staggered_did (CausalPy) | trend_diff (own) |
+| --- | --- | --- | --- |
+| parallel trends, no effect | covers 0 | covers 0 | covers 0 |
+| parallel trends, real effect | covers the truth | covers the truth | covers the truth |
+| treated grow slower, no effect | finds savings, **no warning** | finds savings, **warns** | **covers 0** |
+| peak before entry, no effect | finds savings, **no warning** | finds savings, **warns** | finds savings (wrong warning) |
 
-Neither model fixes a violated assumption, but only one of them tells you. The next model (`trend_diff`) estimates group-specific trends and carries their uncertainty into the effect.
+The naive DiD fails silently, the staggered DiD fails but tells you, and the model with group-specific trends handles the trend gap at the price of wider intervals. None of them handles the peak before entry: that needs its own model (next on the roadmap).
 
 ## Models
 
@@ -31,6 +31,7 @@ Neither model fixes a violated assumption, but only one of them tells you. The n
 | --- | --- | --- |
 | `best_did` | own (PyMC), after Kruschke 2013 | Did the change from baseline to year 1 differ between groups? |
 | `staggered_did` | CausalPy | How large is the effect per period after entry, with staggered entry? |
+| `trend_diff` | own (PyMC) | Did growth slow down relative to each group's own trend? (prior `TAU` = belief in parallel trends) |
 
 All models report the same quantity: the **annual effect per treated unit** (first 4 periods after entry) in outcome units, positive = reduction.
 
@@ -78,7 +79,8 @@ pytest -m slow    # also fits CausalPy models (minutes)
 
 ## Roadmap
 
-* `trend_diff`: group-specific baseline trends with a prior on their difference (a Bayesian answer to "are the trends parallel?")
+* a model for selection after a peak (separate last baseline period)
+* sensitivity analysis over `TAU` in `trend_diff`
 * calibration over many simulated datasets (how often does a model raise a false alarm?)
 * monitoring over reporting dates (how the posterior sharpens as cohorts come in)
 * a public real-data example (Illinois Workplace Wellness Study)

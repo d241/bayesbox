@@ -108,3 +108,15 @@ def test_staggered_did_recovers_effect_and_flags_trend_gap():
     panel, _ = scenarios.simulate(scenarios.PRESETS["trend-gap-null"], seed=1)
     res = m.fit(contract.validate(panel)[0], draws=500)
     assert any("Pre-trend" in w for w in res.warnings)
+
+
+def test_trend_diff_recovers_effect_and_handles_trend_gap():
+    m = models.load("trend_diff")
+    panel, truth = scenarios.simulate(scenarios.PRESETS["parallel-effect"], seed=1)
+    res = m.fit(contract.validate(panel)[0], draws=500)
+    lo, hi = np.quantile(res.effect_draws, [0.05, 0.95])
+    assert lo <= truth["annual_effect"] <= hi
+    panel, _ = scenarios.simulate(scenarios.PRESETS["trend-gap-null"], seed=1)
+    res = m.fit(contract.validate(panel)[0], draws=500)
+    lo, hi = np.quantile(res.effect_draws, [0.05, 0.95])
+    assert lo <= 0 <= hi

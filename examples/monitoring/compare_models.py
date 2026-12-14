@@ -1,5 +1,5 @@
-"""Compare a naive Bayesian DiD (BEST) with CausalPy's staggered DiD on scenarios
-with a known truth.
+"""Compare a naive Bayesian DiD (BEST), CausalPy's staggered DiD and a DiD with
+group-specific trends on scenarios with a known truth.
 
 The question behind it: "The programme saves X euro per person and year."
 Which model gets it right, and which assumption makes the difference?
@@ -22,7 +22,7 @@ NOTES = {
                   "(selection after a spike, regression to the mean).",
 }
 INTRO = """<p>Claims like <i>"we save 1,000 euro per person and year"</i> are usually a
-difference-in-differences estimate. Its key assumption is parallel trends. Here two models
+difference-in-differences estimate. Its key assumption is parallel trends. Here three models
 run on simulated panels where the truth is known: 400 treated and 100 control units,
 8 cohorts entering one period apart, 4 baseline and 8 follow-up periods, outcome around
 1,000 euro per period with +3 % growth per period.</p>
@@ -35,7 +35,7 @@ judge models by calibration over many simulated datasets (next step).</p>"""
 
 
 def main(draws: int = 1000) -> None:
-    loaded = [models.load("best_did"), models.load("staggered_did")]
+    loaded = [models.load(n) for n in ("best_did", "staggered_did", "trend_diff")]
     runs = []
     for key in RUNS:
         sc = scenarios.PRESETS[key]
