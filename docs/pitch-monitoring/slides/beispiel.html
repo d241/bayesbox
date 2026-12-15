@@ -1,0 +1,29 @@
+<section id="beispiel">
+<h2>Beispiel: Einsparung ohne Wirkung</h2>
+<div class="split">
+<div class="left">
+<svg aria-label="Geschätzte Einsparung pro Person und Jahr in einem simulierten Szenario ohne Wirkung. Naiver DiD: 590 Euro (225 bis 941). Gestaffelter DiD: 589 Euro (272 bis 904). Eigene Trends je Gruppe: 229 Euro (minus 75 bis 606). Wahrheit 0 Euro, Behauptung 1.000 Euro." width="760" height="420" viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg">
+<line x1="145" y1="20" x2="145" y2="350" stroke="#1E3340" stroke-width="3" stroke-dasharray="10 8"/>
+<line x1="668" y1="20" x2="668" y2="350" stroke="#B4540A" stroke-width="3" stroke-dasharray="4 6"/>
+<text x="40" y="62" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600" fill="#063A55">Naiver DiD</text>
+<line x1="262" y1="92" x2="637" y2="92" stroke="#063A55" stroke-width="6" stroke-linecap="round"/>
+<circle cx="452" cy="92" r="13" fill="#063A55" stroke="#FBFDFE" stroke-width="4"/>
+<text x="40" y="162" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600" fill="#063A55">Gestaffelter DiD (CausalPy)</text>
+<line x1="287" y1="192" x2="618" y2="192" stroke="#063A55" stroke-width="6" stroke-linecap="round"/>
+<circle cx="452" cy="192" r="13" fill="#063A55" stroke="#FBFDFE" stroke-width="4"/>
+<text x="40" y="262" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600" fill="#0891B2">Eigene Trends je Gruppe</text>
+<line x1="105" y1="292" x2="460" y2="292" stroke="#0891B2" stroke-width="6" stroke-linecap="round"/>
+<circle cx="264" cy="292" r="13" fill="#0891B2" stroke="#FBFDFE" stroke-width="4"/>
+<text x="145" y="392" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" fill="#1E3340">Wahrheit 0 €</text>
+<text x="668" y="392" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="24" fill="#B4540A">Behauptung 1.000 €</text>
+</svg>
+<div class="formula"><p>Simuliert: Das Programm wirkt nicht, aber Teilnehmende<br>wachsen 2 Prozentpunkte pro Quartal langsamer.<br>400 Teilnehmende, 100 Kontrollen, 8 Kohorten.</p></div>
+</div>
+<div class="steps">
+<div class="step"><div class="dot"><p>1</p></div><div class="step-body"><h3>Naiver DiD: 590 € gespart</h3><p>Liest den Trendunterschied als Wirkung und warnt nicht. So entstehen viele Einsparaussagen.</p></div></div>
+<div class="step"><div class="dot"><p>2</p></div><div class="step-body"><h3>Gestaffelter DiD: 589 €, aber</h3><p class="warn">Warnung: Die Gruppen laufen schon vor Eintritt auseinander.</p></div></div>
+<div class="step"><div class="dot"><p>3</p></div><div class="step-body"><h3>Eigene Trends: 229 €, enthält 0</h3><p>Ehrlich unsicher: Die Unsicherheit über die Trends steckt in der Einsparung. P(≥ 1.000 €) = 0 %.</p></div></div>
+</div>
+</div>
+<aside>Ein Szenario aus dem bayesbox-Vergleich. Das Programm hat keine Wirkung, die Teilnehmenden haben aber schon vorher einen flacheren Kostentrend als die Kontrollgruppe. Punkte sind Mediane, Linien die 90-%-Intervalle der Einsparung pro Person und Jahr. Der naive DiD findet 590 Euro und gibt keinen Hinweis. Der gestaffelte DiD aus CausalPy findet dasselbe, warnt aber über den Pre-Trend-Check. Das Modell mit eigenen Trends je Gruppe liegt richtig, mit breiterem Intervall. Keines der Modelle rettet ein schlechtes Design; der Gewinn ist, dass wir es sehen. Die Zahlen sind simuliert, ein einzelner Datensatz.</aside>
+</section>

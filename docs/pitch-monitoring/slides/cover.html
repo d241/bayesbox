@@ -1,0 +1,19 @@
+<section id="cover">
+<div class="panel"></div>
+<div class="cover-left">
+<h1>bayesbox</h1>
+<p class="tag">Einsparungen prüfen, statt sie zu behaupten</p>
+<p class="light">Bayessches Monitoring von Programmen mit Kontrollgruppe und gestaffeltem Eintritt</p>
+<div class="spacer"></div>
+<p class="light"><b>Erster Fall: Kosten nach Programmeintritt</b><br>Format: Personen × Quartal<br>Basis: CausalPy (PyMC Labs) und eigene Modelle</p>
+</div>
+<div class="cover-right">
+<div class="cards">
+<div class="card"><div class="dot"><p>1</p></div><h3>Problem</h3><p>„Wir sparen 1.000 € pro Person und Jahr“ beruht meist auf einem DiD mit unsichtbaren Annahmen. Wiederholte Tests jedes Quartal häufen Fehler an.</p></div>
+<div class="card"><div class="dot"><p>2</p></div><h3>Idee</h3><p>Mehrere Modelle, jedes mit ausgesprochener Frage und Annahmen. An jedem Stichtag schauen wir auf die Posterior-Verteilung statt auf einen Test.</p></div>
+<div class="card"><div class="dot"><p>3</p></div><h3>Nutzen</h3><p>Wahrscheinlichkeiten statt „signifikant“: P(Einsparung ≥ 1.000 €). Dazu Warnungen, wenn eine Annahme nicht hält.</p></div>
+</div>
+<div class="band"><p><b>Der Startpunkt steht:</b> bayesbox mit Datenvertrag, Simulationen, Modellkarten und einheitlichem Bericht. Intern müssen wir nur noch Daten einspeisen.</p></div>
+</div>
+<aside>Kernpunkte: Aussagen über Einsparungen sind fast immer Difference-in-Differences-Schätzungen. Ihre wichtigste Annahme, parallele Trends, wird selten geprüft und nie berichtet. Bayes macht zwei Dinge besser: Wir können jedes Quartal neu hinschauen, ohne dass sich Testfehler aufsummieren, und wir berichten, wie wahrscheinlich eine Einsparung ist. bayesbox ist ein öffentliches Repo (MIT) mit simulierten Daten; echte Daten bleiben intern.</aside>
+</section>

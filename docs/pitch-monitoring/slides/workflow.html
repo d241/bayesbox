@@ -1,0 +1,17 @@
+<section id="workflow">
+<h2>Bayes-Workflow: erst prüfen, dann messen</h2>
+<div class="flow">
+<p class="dir fwd"><b>Prüfstand:</b> Szenarien simulieren, deren Wahrheit wir kennen, und testen, ob ein Modell sie findet.</p>
+<x-shape kind="arrow-right" style="background:#063A55;width:1400px;height:28px;margin:0 auto"></x-shape>
+<div class="boxes">
+<div class="box"><h3>Szenario</h3><p>bekannte Wahrheit: parallele oder ungleiche Trends, Kostenpeak</p></div>
+<div class="box"><h3>Modell + Modellkarte</h3><p class="code">Frage · Annahmen<br>Grenzen · Test</p></div>
+<div class="box data"><h3>Daten</h3><p>Personen × Quartal, bleiben intern</p></div>
+</div>
+<x-shape kind="arrow-left" style="background:#0891B2;width:1400px;height:28px;margin:0 auto"></x-shape>
+<p class="dir back"><b>Echte Daten:</b> An jedem Stichtag die Verteilung der Einsparung, mit Unsicherheit.</p>
+</div>
+<div class="quote"><p>„Jedes Modell beantwortet eine andere Frage. Erst wenn wir die Annahmen aussprechen, wissen wir, was eine Einsparung wert ist.“</p></div>
+<p class="foot"><b>Werkzeuge:</b> CausalPy (PyMC Labs) · PyMC · pandera    <b>Repo:</b> github.com/d241/bayesbox (MIT)</p>
+<aside>Der Bayesian Workflow nach Gelman et al.: Modell aufschreiben, an simulierten Daten prüfen, an echten Daten schätzen, Schwachstellen suchen, Modell anpassen. Neu für uns ist vor allem der Prüfstand: Wir sehen vorher, in welchen Situationen ein Modell richtig liegt und wann es scheitert. Jedes Modell hat eine Modellkarte mit Frage, Annahmen und Grenzen, und der Bericht zeigt alle Modelle nebeneinander auf derselben Größe: Einsparung pro Person und Jahr in Euro. Die etablierten Verfahren kommen aus CausalPy; eigene Modelle nur dort, wo CausalPy nichts anbietet.</aside>
+</section>
