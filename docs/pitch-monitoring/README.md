@@ -11,7 +11,10 @@ programme savings, based on the model comparison in
 | 3 | `slides/beispiel.html` | Example: savings without an effect, three models compared |
 | 4 | `slides/ausblick.html` | Roadmap from test bench to continuous monitoring |
 
-These are the source files of a Claude Slides deck (`deck.json` = order and
+`bayesbox-monitoring-pitch.pptx` is the same deck as a PowerPoint file
+(Arial instead of the web fonts, speaker notes included).
+
+The other files are the source files of a Claude Slides deck (`deck.json` = order and
 fonts, `deck.css` = shared styles, one `<section>` per slide, speaker notes in
 `<aside>`). Numbers on slide 3 are from one simulated dataset; the example
 evaluation on slide 4 is fictitious.
